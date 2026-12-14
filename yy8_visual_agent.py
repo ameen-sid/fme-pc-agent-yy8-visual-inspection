@@ -229,13 +229,21 @@ def run_sync_cycle(cfg: dict[str, Any], state_path: Path, state: dict[str, Any])
         nonlocal total_sent, total_matched, current_batch, current_keys, current_bytes
         if not current_batch:
             return
+        t0 = time.monotonic()
         resp = post_batch(server_url, current_batch, timeout_sec)
         if not resp.get("ok"):
             raise RuntimeError(f"Server rejected batch: {resp}")
-        total_sent += len(current_batch)
-        total_matched += int(resp.get("matched", 0))
+        batch_len = len(current_batch)
+        batch_matched = int(resp.get("matched", 0))
+        total_sent += batch_len
+        total_matched += batch_matched
         uploaded_list.extend(current_keys)
         save_state(state_path, state)
+        elapsed = time.monotonic() - t0
+        print(
+            f"[yy8_visual_agent] Batch uploaded {batch_len} image(s), "
+            f"matched {batch_matched} in {elapsed:.1f}s"
+        )
         current_batch = []
         current_keys = []
         current_bytes = 0

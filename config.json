@@ -4,8 +4,8 @@
   "programs": ["P001", "P002", "P003", "P004", "P005", "P006", "P007"],
   "min_date": "2026-12-01",
   "poll_interval_sec": 3.0,
-  "batch_size": 20,
-  "max_payload_bytes": 4000000,
-  "request_timeout_sec": 20.0,
+  "batch_size": 5,
+  "max_payload_bytes": 1000000,
+  "request_timeout_sec": 45.0,
   "state_file": "yy8_visual_state.json"
 }
